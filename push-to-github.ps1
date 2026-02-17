@@ -40,9 +40,8 @@ if (-not $status) {
 }
 
 # 원격이 없으면 추가
-try { $null = & $gitExe remote get-url origin 2>&1 } catch { }
-$remote = & $gitExe remote get-url origin 2>$null
-if (-not $remote) {
+$remotes = & $gitExe remote 2>$null
+if ($remotes -notmatch "origin") {
     & $gitExe remote add origin "https://github.com/foot2002/ai-smarter-marketing.git"
 }
 & $gitExe branch -M main
